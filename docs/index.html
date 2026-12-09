@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Klasifikasi Ayat · Klasifikasi Tematik Terjemahan Al-Qur'an</title>
+  <meta name="description" content="Klasifikasi multi-label terjemahan ayat Al-Qur'an bahasa Indonesia ke dalam 15 kategori tematik menggunakan fine-tuning IndoBERT.">
+  <link rel="stylesheet" href="gaya.css">
+  <script type="module" src="klasifikasi.js"></script>
+</head>
+<body>
+  <header class="kepala">
+    <div class="isi">
+      <a class="merek" href="./">
+        <span class="logo" aria-hidden="true">ق</span>
+        <span><strong>Klasifikasi Tematik Ayat</strong><small>IndoBERT · 15 kategori</small></span>
+      </a>
+      <nav aria-label="Halaman">
+        <ul>
+          <li><a href="./" aria-current="page">Klasifikasi ayat</a></li>
+          <li><a href="kinerja.html">Kinerja model</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="tombol sekunder" command="show-modal" commandfor="dialog-model">Tentang model</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="judul-halaman">
+      <h1>Klasifikasi Multi-Label Terjemahan Ayat Al-Qur'an</h1>
+      <p>Pilih ayat dari data uji untuk membandingkan hasil klasifikasi dengan label asli, atau ketik terjemahan sendiri untuk melihat kategori tematik yang diprediksi model.</p>
+    </div>
+
+    <div class="tata-letak">
+      <section class="kartu kotak-form" aria-labelledby="judul-masukan">
+        <h2 id="judul-masukan">Masukan</h2>
+        <form id="form-klasifikasi">
+          <fieldset>
+            <legend class="sr-only">Sumber teks</legend>
+            <div class="pilihan-mode">
+              <label><input type="radio" name="mode" id="mode-ayat" value="ayat" checked> Ayat data uji</label>
+              <label><input type="radio" name="mode" id="mode-teks" value="teks"> Ketik teks</label>
+            </div>
+          </fieldset>
+
+          <div class="panel-ayat">
+            <div class="baris-isian">
+              <div class="isian">
+                <label for="pilih-surah">Surah</label>
+                <select id="pilih-surah" name="surah" disabled><option>Memuat…</option></select>
+              </div>
+              <div class="isian">
+                <label for="pilih-ayat">Ayat</label>
+                <select id="pilih-ayat" name="ayat" disabled></select>
+              </div>
+            </div>
+            <p class="bantuan" id="bantuan-ayat">Hanya 822 ayat data uji yang tersedia, karena ayat ini tidak dipakai saat pelatihan dan memiliki label asli sebagai pembanding.</p>
+          </div>
+
+          <div class="panel-teks">
+            <div class="isian">
+              <label for="isi-teks">Terjemahan ayat</label>
+              <textarea id="isi-teks" name="teks" maxlength="5000" aria-describedby="bantuan-teks"
+                placeholder="Contoh: Dirikanlah salat, tunaikanlah zakat, dan rukuklah beserta orang-orang yang rukuk."></textarea>
+              <p class="bantuan" id="bantuan-teks">Teks diproses dengan tahapan yang sama seperti saat pelatihan (huruf kecil, tanpa tanda baca dan angka).</p>
+            </div>
+          </div>
+
+          <button type="submit" class="tombol" id="tombol-proses">Klasifikasikan</button>
+        </form>
+      </section>
+
+      <section class="kartu" aria-labelledby="judul-hasil" id="hasil" aria-live="polite">
+        <h2 id="judul-hasil">Hasil klasifikasi</h2>
+        <div class="kerangka"></div><div class="kerangka" style="inline-size: 70%"></div><div class="kerangka" style="inline-size: 85%"></div>
+        <div id="isi-hasil"><p class="pesan">Hasil akan tampil di sini.</p></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="kaki">
+    <p>Penelitian skripsi Nadifa Qalbiyah · Teknik Informatika UIN Alauddin Makassar. Hasil klasifikasi adalah keluaran model, bukan tafsir.</p>
+  </footer>
+
+  <dialog id="dialog-model" aria-labelledby="judul-dialog" closedby="any">
+    <h2 id="judul-dialog">Tentang model</h2>
+    <dl class="rincian" id="rincian-model"><dt>Status</dt><dd>Memuat…</dd></dl>
+    <form method="dialog"><button class="tombol" autofocus>Tutup</button></form>
+  </dialog>
+</body>
+</html>

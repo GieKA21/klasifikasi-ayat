@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Kinerja Model · Klasifikasi Tematik Terjemahan Al-Qur'an</title>
+  <link rel="stylesheet" href="gaya.css">
+  <script type="module" src="kinerja.js"></script>
+</head>
+<body>
+  <header class="kepala">
+    <div class="isi">
+      <a class="merek" href="./">
+        <span class="logo" aria-hidden="true">ق</span>
+        <span><strong>Klasifikasi Tematik Ayat</strong><small>IndoBERT · 15 kategori</small></span>
+      </a>
+      <nav aria-label="Halaman">
+        <ul>
+          <li><a href="./">Klasifikasi ayat</a></li>
+          <li><a href="kinerja.html" aria-current="page">Kinerja model</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="tombol sekunder" command="show-modal" commandfor="dialog-model">Tentang model</button>
+    </div>
+  </header>
+
+  <main id="kinerja" aria-busy="true">
+    <div class="judul-halaman">
+      <h1>Kinerja Model pada Data Uji</h1>
+      <p>Seluruh 822 ayat data uji diklasifikasikan oleh model akhir. Data uji tidak dipakai dalam pelatihan, pemilihan fungsi kerugian, maupun penentuan ambang batas.</p>
+    </div>
+    <div class="kerangka"></div><div class="kerangka" style="inline-size: 60%"></div>
+    <div id="isi-kinerja"></div>
+  </main>
+
+  <footer class="kaki">
+    <p>Penelitian skripsi Nadifa Qalbiyah · Teknik Informatika UIN Alauddin Makassar.</p>
+  </footer>
+
+  <dialog id="dialog-model" aria-labelledby="judul-dialog" closedby="any">
+    <h2 id="judul-dialog">Tentang model</h2>
+    <dl class="rincian" id="rincian-model"><dt>Status</dt><dd>Memuat…</dd></dl>
+    <form method="dialog"><button class="tombol" autofocus>Tutup</button></form>
+  </dialog>
+</body>
+</html>
