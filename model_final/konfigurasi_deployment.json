@@ -1,0 +1,58 @@
+{
+  "model_dasar": "indobenchmark/indobert-base-p1",
+  "nama_model": "Ensemble IndoBERT (Weighted BCE) + SVM",
+  "pakai_konteks": false,
+  "fungsi_kerugian": "Weighted BCE",
+  "learning_rate": 3e-05,
+  "batch_size": 16,
+  "max_epoch": 10,
+  "seed": 2024,
+  "max_length": 256,
+  "strategi_ambang": "per label optimal-HL",
+  "threshold": [
+    0.5,
+    0.65,
+    0.5,
+    0.55,
+    0.4,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.55,
+    0.45,
+    0.35,
+    0.4,
+    0.5,
+    0.4
+  ],
+  "ensemble": {
+    "pakai": true,
+    "bobot_indobert": 0.6,
+    "file_svm": "svm_terkalibrasi.joblib"
+  },
+  "split_sha256": "4855be7af88e366402d9bad665869b34417fba85ddd224c9e1f67f5a01f48006",
+  "label": {
+    "0": "Arkanul Islam",
+    "1": "Iman",
+    "2": "Al-Qur'an",
+    "3": "Ilmu dan Cabang-Cabangnya",
+    "4": "Amal",
+    "5": "Dakwah",
+    "6": "Jihad",
+    "7": "Manusia dan Hubungan Kemasyarakatan",
+    "8": "Akhlak",
+    "9": "Peraturan yang Berhubungan dengan Harta",
+    "10": "Hal-Hal yang Berkaitan dengan Hukum",
+    "11": "Negara dan Masyarakat",
+    "12": "Pertanian dan Perdagangan",
+    "13": "Sejarah dan Kisah-Kisah",
+    "14": "Agama-Agama"
+  },
+  "metrik_test": {
+    "f1_macro": 0.4788728377847896,
+    "f1_micro": 0.6159802886307638,
+    "hamming_loss": 0.08848337388483374,
+    "subset_accuracy": 0.2798053527980535
+  }
+}
