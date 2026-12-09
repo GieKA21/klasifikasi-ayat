@@ -1,4 +1,3 @@
-// Alamat server API (FastAPI). Kosongkan bila tampilan disajikan oleh server yang sama.
-// Untuk GitHub Pages, isi dengan alamat Hugging Face Space, misalnya:
-//   export const API_BASE = "https://NAMA-AKUN-difa-klasifikasi-ayat.hf.space";
-export const API_BASE = "";
+// Alamat server API (FastAPI) yang dijalankan di laptop dan dibuka lewat Cloudflare Tunnel.
+// Kosongkan bila tampilan disajikan oleh server yang sama (misalnya saat uji lokal di http://localhost:8000).
+export const API_BASE = location.hostname === "difa.higieka.web.id" ? "https://difa-api.higieka.web.id" : "";
